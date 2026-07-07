@@ -27,19 +27,19 @@ DIM_ORDER = ["signature","interface","validation","behavior","errors","edges","c
 EMAIL_CODE = r"""import re
 import socket
 
-# PHASE 1: PREDETERMINE
+# PHASE 1: DEFINE
 #   Analyze: email validation with MX check and domain filtering
 #   Enumerate: regex + socket (chosen), email.utils (rejected - limited)
 #   Select: re for syntax, socket for MX
 #   Mitigate: catch-all try/except for edge cases
 
-# PHASE 2: NORMALIZE
+# PHASE 2: DESIGN
 #   Represent: email -> {local, domain}
 #   Bridge: MX check = socket.gethostbyname (not real MX lookup, no dnspython)
 #   Detect: multiple @, spaces, length limits
 #   Proceed: validation gates defined
 
-# PHASE 3: OPTIMIZE
+# PHASE 3: BUILD
 # [signature] validate_email(email: str, check_mx: bool = True, allowed_domains: list[str] | None = None) -> bool
 def validate_email(email: str, check_mx: bool = True, allowed_domains: list[str] | None = None) -> bool:
     try:
@@ -76,19 +76,19 @@ def validate_email(email: str, check_mx: bool = True, allowed_domains: list[str]
     except Exception:
         return False"""
 
-DEBOUNCE_CODE = """// PHASE 1: PREDETERMINE
+DEBOUNCE_CODE = """// PHASE 1: DEFINE
 //   Analyze: debounce with leading/trailing edge, cancel, flush
 //   Enumerate: setTimeout (chosen), requestAnimationFrame (rejected - not general)
 //   Select: closure + timer pattern
 //   Mitigate: TypeError guard, null timer reset
 
-// PHASE 2: NORMALIZE
+// PHASE 2: DESIGN
 //   Represent: fn -> timer -> delayed execution
 //   Bridge: immediate flag -> leading call tracking
 //   Detect: this/args preservation, multiple rapid calls
 //   Proceed: modular cancel/flush API
 
-// PHASE 3: OPTIMIZE
+// PHASE 3: BUILD
 // [signature] debounce(fn: Function, delay: number = 300, immediate: boolean = false) -> Function
 export default function debounce(fn, delay = 300, immediate = false) {
     // [validation] fn must be a function
@@ -124,13 +124,13 @@ export default function debounce(fn, delay = 300, immediate = false) {
 CSV_CODE = """import csv
 import io
 
-# PHASE 1: PREDETERMINE
+# PHASE 1: DEFINE
 #   Analyze: parse CSV, find column by name/index, sum numeric values
 #   Enumerate: csv module (chosen), manual split (rejected - no quoting)
 #   Select: csv.reader + io.StringIO
 #   Mitigate: empty CSV, missing column, non-numeric values
 
-# PHASE 3: OPTIMIZE
+# PHASE 3: BUILD
 # [signature] csv_column_sum(csv_string: str, column_name: str, delimiter: str = ',', has_header: bool = True) -> float
 def csv_column_sum(csv_string, column_name, delimiter=',', has_header=True):
     # [behavior] parse CSV into rows
@@ -164,13 +164,13 @@ RATELIMIT_CODE = """import threading
 import time
 import functools
 
-# PHASE 1: PREDETERMINE
+# PHASE 1: DEFINE
 #   Analyze: sliding window rate limiter, thread-safe, decorator
 #   Enumerate: threading.Lock + timestamps (chosen), asyncio (rejected - sync only)
 #   Select: monotonic time, list pruning, lock scope
 #   Mitigate: negative args -> ValueError, thread safety
 
-# PHASE 3: OPTIMIZE
+# PHASE 3: BUILD
 # [signature] class RateLimiter
 class RateLimiter:
     # [interface] __init__(self, max_calls: int, window: float)
@@ -202,13 +202,13 @@ class RateLimiter:
         with self._lock:
             self._timestamps.clear()"""
 
-CART_CODE = """# PHASE 1: PREDETERMINE
+CART_CODE = """# PHASE 1: DEFINE
 #   Analyze: shopping cart with CRUD, discount codes, totals
 #   Enumerate: dict storage (chosen), dataclass (rejected - no benefit)
 #   Select: item_id -> dict map, inline discount table
 #   Mitigate: negative price, missing item, invalid code
 
-# PHASE 3: OPTIMIZE
+# PHASE 3: BUILD
 # [signature] class ShoppingCart
 class ShoppingCart:
     # [interface] __init__(self) -> None

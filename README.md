@@ -14,7 +14,7 @@ colony verify spec.md --code solution.py
 Every coding task passes through four phases in sequence:
 
 ```
-Predetermine → Normalize → Optimize → Verify
+Define → Design → Build → Check
 ```
 
 Each phase has its own sub-gates. Nothing ships until all gates pass.

@@ -49,7 +49,7 @@ Record what failed → Fix (back to Phase 3) → Retry all 4 gates → Escalate 
 
 ## Fractal Invariant
 
-Every sub-task, phase, and gate follows: **Predetermine → Normalize → Optimize → Verify**
+Every sub-task, phase, and gate follows: **Define → Design → Build → Check**
 
 ---
 

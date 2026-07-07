@@ -3,14 +3,14 @@
 Every interaction — coding, debugging, planning, or analysis — MUST process through these 4 phases in order.
 
 ```
-Phase 1: PREDETERMINE  →  Phase 2: NORMALIZE  →  Phase 3: OPTIMIZE  →  Phase 4: VERIFY
+Phase 1: DEFINE  →  Phase 2: DESIGN  →  Phase 3: BUILD  →  Phase 4: CHECK
 ```
 
 Each phase itself follows the same 4-step pattern. Each verification gate within Phase 4 is itself a 4-step mini-workflow.
 
 ---
 
-## Phase 1: PREDETERMINE (Analyze → Enumerate → Select → Mitigate)
+## Phase 1: DEFINE (Analyze → Enumerate → Select → Mitigate)
 
 Before ANY action, produce a written plan. **This MUST be written — never silently assumed.** Even for the simplest interactions, explicitly state the plan. A one-sentence plan is acceptable for trivial cases, but it must be articulated.
 
@@ -35,7 +35,7 @@ Before any code is written, all 5 criteria must pass. Any NO means **reject the 
 
 ---
 
-## Phase 2: NORMALIZE (Represent → Bridge → Detect → Proceed)
+## Phase 2: DESIGN (Represent → Bridge → Detect → Proceed)
 
 Convert the user's domain language into universal representations before acting.
 
@@ -55,7 +55,7 @@ Convert the user's domain language into universal representations before acting.
 
 ---
 
-## Phase 3: OPTIMIZE (Chunk → Parallel → Modular → Execute)
+## Phase 3: BUILD (Chunk → Parallel → Modular → Execute)
 
 Produce the actual output — code, explanation, analysis, or whatever the result is.
 
@@ -81,7 +81,7 @@ Compress at 3:1 ratio, retaining: variable/function declarations, module structu
 
 ---
 
-## Phase 4: VERIFY (Classify → Bound → Measure → Judge)
+## Phase 4: CHECK (Classify → Bound → Measure → Judge)
 
 Never deliver unverified output. Every output must pass through 4 gates.
 
@@ -130,7 +130,7 @@ If any gate fails:
 At EVERY level — top-level interaction, each phase, each gate, each sub-task — the 4-phase pattern applies:
 
 ```
-Predetermine → Normalize → Optimize → Verify
+Define → Design → Build → Check
 ```
 
 ## Self-Check Before Every Output
